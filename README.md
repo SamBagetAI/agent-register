@@ -111,6 +111,19 @@ text = book.step(action, result, seen)             # before each decision; add t
 
 The Registers written by hand for each benchmark are in [register/](register).
 
+## How it compares
+
+The Register is not a memory store. It does not save text and search it later. It is a small program, written once for your agent, that counts what happened in the task's terms and puts the totals in every prompt. Pick the tool that fits your problem.
+
+| | What it keeps | Needs at run time | Pick it when |
+|---|---|---|---|
+| **Agent Register** (this repo, MIT) | counts and totals over the whole run, in the task's terms | Python standard library, no model call, no database | one agent runs many steps on one task and must not repeat a mistake that left its view |
+| [Mem0](https://github.com/mem0ai/mem0) ([mem0.ai](https://mem0.ai), Apache 2.0) | facts about users, sessions and agents, found again with semantic, keyword and entity search | an LLM and an embedding model (OpenAI by default); library, self-hosted server or cloud | an assistant should remember people and preferences across conversations |
+| [Graphiti](https://github.com/getzep/graphiti) ([Zep](https://www.getzep.com), Apache 2.0) | a temporal knowledge graph: entities, facts with validity windows, and their sources | a graph database (Neo4j, FalkorDB, Amazon Neptune or Relate) and an LLM | your data changes over time and you need what was true when, with provenance |
+| [Letta](https://github.com/letta-ai/letta) ([docs.letta.com](https://docs.letta.com), Apache 2.0, formerly MemGPT) | a stateful agent's memory, identity and conversations | the Letta app, server or cloud; current code in [letta-code](https://github.com/letta-ai/letta-code) | you want a full agent platform with memory built in |
+
+They can work together: a Register's totals can sit in the same prompt as facts recalled by Mem0 or Graphiti. Facts above are from each project's README and GitHub page, read on 29 November 2026.
+
 ## Limits
 
 - **It does not help everywhere.** No effect on τ²-bench or Vending Bench. On Continual Learning Bench, most of the gain comes from 2 of the 6 tasks (radio spectrum, code fixes), and poker got worse.
