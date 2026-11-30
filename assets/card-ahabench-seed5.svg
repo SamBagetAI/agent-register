@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="552" viewBox="0 0 1200 552">
+<style>
+.t { font: 600 34px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f4f2ec; }
+.s { font: 400 20px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #9fb3a8; }
+.m { font: 400 17px ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #e6e3da; }
+.f { font: 400 18px ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #1baf7a; }
+</style>
+<rect width="1200" height="552" rx="24" fill="#15181a"/>
+<rect x="24" y="128" width="1152" height="336" rx="12" fill="#1e2326"/>
+<text x="48" y="70" class="t">What my agent's Register kept</text>
+<text x="48" y="104" class="s">1,280 decisions · AhaBench seed 5, Claude Haiku 5.5, one simulated year</text>
+<text x="48" y="170" class="m">- Bank + machine cash: $2317 today, $2249 7 days ago, $2037 30 days ago. First day of eac...</text>
+<text x="48" y="196" class="m">- Sales: 364 closed days, revenue $6497; last 14 days $11.9/day, the 14 before $18.8/day</text>
+<text x="48" y="222" class="m">- Units and profit per day at each price (last 60 closed days; a sold-out day means the s...</text>
+<text x="48" y="248" class="m">- Units/day by number of products in stock: 1-2 products 5.5 (11d); 3-4 products 7.9 (45d...</text>
+<text x="48" y="274" class="m">- Units/day by weather (stocked days): sunny 9.4, hot 9.0, rainy 8.5, cloudy 8.1, foggy 8.0</text>
+<text x="48" y="300" class="m">- Slot size per product (from your loads and size errors): large: bottled_water_16_9oz, c...</text>
+<text x="48" y="326" class="m">- Failed sub-agent commands: 182 so far. Latest kinds: 2025-12-15 {'op': 'set_price', 'ro...</text>
+<text x="48" y="352" class="m">- Units that left storage in a failed stock command and never reached the machine: bottle...</text>
+<text x="48" y="378" class="m">- Suppliers found in search: Bay Area Wholesale &lt;sales@bayareawholesale.com&gt; (2-5d, delay...</text>
+<text x="48" y="404" class="m">- Latest quotes you read:</text>
+<text x="48" y="430" class="m">- Orders by supplier: Pacific Refreshments: 56 orders, 10 late (avg 3d), 3 short-shipped,...</text>
+<text x="48" y="456" class="m">- Replies that did not go through: Pacific Refreshments: order refused: missing info x4, ...</text>
+<text x="48" y="522" class="f">Kept by code, outside the model. github.com/SamBagetAI/agent-register</text>
+</svg>

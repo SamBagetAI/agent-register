@@ -111,6 +111,17 @@ text = book.step(action, result, seen)             # before each decision; add t
 
 The Registers written by hand for each benchmark are in [register/](register).
 
+### Share what it kept
+
+`author/card.py` turns your Register's text at the last decision into one SVG card, with no dependency and nothing sent anywhere. Pass `trace=` to the adapter, then:
+
+```bash
+python author/card.py trial/trace.jsonl --since 2026-11-23 -o week.svg   # the decisions of one week
+python author/card.py --ahabench 5 -o card.svg                          # a published AhaBench run, no API key
+```
+
+<p align="center"><img src="assets/card-ahabench-seed5.svg" alt="The card for AhaBench seed 5, Claude Haiku 5.5: 1,280 decisions over one simulated year; the first lines of the Register at the last decision: cash, sales, units and profit per price, failed commands, suppliers, orders by supplier, and the replies that did not go through." width="820"></p>
+
 ## How it compares
 
 The Register is not a memory store. It does not save text and search it later. It is a small program, written once for your agent, that counts what happened in the task's terms and puts the totals in every prompt. Pick the tool that fits your problem.
