@@ -32,6 +32,8 @@ Same task, same model (Claude Haiku 5.5), same seed. Without the Register, one s
 
 The demo reads the published runs, with no API key and no model call: `python benchmarks/ahabench/code/demo_refusals.py`. It shows seed 5, the clearest case; `--seed 0` to `--seed 14` show the others.
 
+To see how a Register plugs into an agent loop, run the toy: `python examples/try_it.py`. It takes a second, with no API key and no install. A shop agent that keeps only its last 3 steps sends the same refused order 6 times without the Register; with it, the block shows "refused 2 (missing: account number x2)" and the third order goes through. The agent in the toy is a few if-statements standing in for a model, so it shows the mechanics, not a result. The code is two short files in [examples/](examples).
+
 ## Try it in one paste
 
 From your agent's project folder, paste this into [Claude Code](https://www.anthropic.com/claude-code):
@@ -170,6 +172,7 @@ Not built, or built and not measured. Each is a change to the harness, not to th
 
 ```text
 author/       a model writes the Register for your agent
+examples/     a one-second toy: a Register in an agent loop, no API key
 register/     the Registers written by hand
 benchmarks/   ahabench, clbench, tau2-bench, vending-bench, yc-bench: protocol, results, every run
 ```
