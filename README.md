@@ -34,6 +34,8 @@ The demo reads the published runs, with no API key and no model call: `python be
 
 To see how a Register plugs into an agent loop, run the toy: `python examples/try_it.py`. It takes a second, with no API key and no install. A shop agent that keeps only its last 3 steps sends the same refused order 6 times without the Register; with it, the block shows "refused 2 (missing: account number x2)" and the third order goes through. The agent in the toy is a few if-statements standing in for a model, so it shows the mechanics, not a result. The code is two short files in [examples/](examples).
 
+<p align="center"><img src="assets/try-it.gif" alt="python examples/try_it.py. Without the Register, a shop agent that sees its last 3 steps sends the same order 6 times and Northwind Supply refuses all 6 for a missing account number. With the Register, the block says refused 2 (missing: account number x2) and the third order, sent with the account number, is confirmed." width="820"></p>
+
 ## Try it in one paste
 
 From your agent's project folder, paste this into [Claude Code](https://www.anthropic.com/claude-code):
