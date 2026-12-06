@@ -4,7 +4,7 @@ For each logged model call, this feeds the Register the prompt the agent receive
 action it chose, exactly as register_provider.py does during a run, then compares the block
 it produces with the PLANNER NOTE block the agent actually saw. No API call, no simulator.
 
-  python verify_replay.py            # reads ../data/logs_calls.zip
+  python verify_replay.py            # reads ../data/logs_calls.zip, needs Python 3.12 or later
 
 A full match means two things: the code in register/ahabench is the code that ran, and every
 line of the Register came from what the agent was shown and what it did. The runs were recorded
@@ -30,6 +30,11 @@ from recorded import current, recorded  # noqa: E402
 
 for mod in (vending_register, generic_register):
     print(f"{mod.__name__} loaded from {Path(mod.__file__).resolve().relative_to(REPO)}")
+
+if sys.version_info < (3, 12):
+    print(f"\nNote: Python {sys.version_info.major}.{sys.version_info.minor}. The runs match Python 3.12 or later, which changed\n"
+          "how sum() adds floats. On 3.10 or 3.11 about 107 blocks differ by one rounding digit in the\n"
+          "sales line. Use Python 3.12 or later for a byte-for-byte match.")
 
 LOGS = zipfile.ZipFile(HERE.parent / "data" / "logs_calls.zip")
 
