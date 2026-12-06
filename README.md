@@ -15,6 +15,7 @@
   <img alt="The Register: Python standard library only" src="https://img.shields.io/badge/Register-standard%20library%20only-2a78d6">
   <a href="#check-the-numbers"><img alt="Every run published" src="https://img.shields.io/badge/every%20run-published-2a78d6"></a>
   <a href="#check-the-numbers"><img alt="Checks without an API key" src="https://img.shields.io/badge/checks-no%20API%20key%20needed-2a78d6"></a>
+  <a href="https://github.com/SamBagetAI/agent-register/actions/workflows/check-numbers.yml"><img alt="Check the numbers: the README checks, run on every push" src="https://github.com/SamBagetAI/agent-register/actions/workflows/check-numbers.yml/badge.svg"></a>
   <img alt="Models: Claude, through the Anthropic API" src="https://img.shields.io/badge/models-Claude-d97757?logo=anthropic&logoColor=white">
 </p>
 
@@ -148,7 +149,7 @@ They can work together: a Register's totals can sit in the same prompt as facts 
 
 ## Check the numbers
 
-Every run is in this repository: what the agent was shown, what it answered, what it got back, and the scores. These commands rebuild results from that data, with no API key and no model call:
+Every run is in this repository: what the agent was shown, what it answered, what it got back, and the scores. These commands rebuild results from that data, with no API key and no model call (Python 3.12 or later, see below):
 
 ```bash
 git clone https://github.com/SamBagetAI/agent-register && cd agent-register
@@ -157,6 +158,10 @@ python benchmarks/ahabench/code/verify_replay.py   # rebuilds all 37,837 Registe
 python benchmarks/clbench/code/traces.py           # the Continual Learning Bench trace figures, from the run data
 python benchmarks/yc-bench/code/compare.py         # the YC-Bench table, from data/runs.zip
 ```
+
+Why 3.12: Python 3.12 changed how `sum()` adds floating-point numbers. The AhaBench runs were recorded with this newer behavior, so on Python 3.10 or 3.11 about 107 blocks differ by one rounding digit in the sales line ($7.0/day instead of $7.1/day). The Register itself runs on 3.10 or later.
+
+The same commands run on every push and pull request in [GitHub Actions](.github/workflows/check-numbers.yml).
 
 Each benchmark folder gives its protocol, its limits, and the commands to run it again with an API key.
 
