@@ -179,6 +179,8 @@ register/     the Registers written by hand
 benchmarks/   ahabench, clbench, tau2-bench, vending-bench, yc-bench: protocol, results, every run
 ```
 
+What changed in each release: [CHANGELOG.md](CHANGELOG.md).
+
 Runs use Claude models through the [Anthropic](https://www.anthropic.com) API. License: MIT ([LICENSE](LICENSE)).
 
 Until 4 November 2026 this was called the Logbook. The runs recorded under that name keep it in their data and traces; everything else says Register.
