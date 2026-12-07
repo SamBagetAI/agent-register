@@ -6,9 +6,14 @@ The version is the one in `.claude-plugin/plugin.json`. How to cut a release: [R
 
 ## Unreleased
 
-Everything since the Claude Code plugin (0.1.0). Proposed as 1.0.0.
+## 1.0.0 (2026-12-08)
+
+Everything since the Claude Code plugin (0.1.0).
 
 ### Added
+- Check the numbers in CI: the README checks, the toy and the seed 5 demo run on every push and pull request, with a badge in the README. The README says the AhaBench replay needs Python 3.12 (#12).
+- `CHANGELOG.md` and `RELEASING.md`: one release per real change (#11).
+- Plugin manifest: `displayName` for the Claude plugin directory.
 - `examples/try_it.py`: a shop agent that keeps only its last 3 steps, run without and with a Register. One second, no API key, no install (#8). GIF in the README (#9).
 - `author/card.py`: writes an SVG card of what the Register kept, from an adapter trace, a text file or a published AhaBench run. `--since` limits it to one week (#7).
 - `benchmarks/ahabench/code/demo_refusals.py`: replays AhaBench seed 5 without and with the Register from the published runs, no API key (#5).
